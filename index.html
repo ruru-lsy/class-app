@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수업 관찰 기록 — 토평고 1학년</title>
+<style>
+  :root {
+    --p50:#EEEDFE;--p200:#AFA9EC;--p400:#7F77DD;--p600:#534AB7;--p800:#3C3489;--p900:#26215C;
+    --t50:#E1F5EE;--t400:#1D9E75;--t800:#085041;
+    --g50:#F8F8FA;--g100:#F1EFF8;--g200:#E4E2F0;--g500:#8E8AA8;--g700:#4A4666;--g900:#1E1B2E;
+    --red:#E24B4A;--white:#fff;
+    --rsm:8px;--rmd:12px;--rlg:16px;--rpill:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;background:var(--g50);color:var(--g900);min-height:100vh;}
+  .header{background:var(--white);border-bottom:1px solid var(--g200);padding:0 1.5rem;position:sticky;top:0;z-index:100;}
+  .header-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px;flex-wrap:wrap;}
+  .hicon{width:34px;height:34px;border-radius:var(--rsm);background:var(--p600);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .htitle{font-size:16px;font-weight:600;color:var(--g900);}
+  .hdate{font-size:12px;color:var(--g500);margin-top:1px;}
+  .hright{display:flex;gap:8px;align-items:center;}
+  .subj-wrap{position:relative;}
+  .subj-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;}
+  .subj-input{font-size:13px;padding:7px 10px 7px 28px;border-radius:var(--rsm);border:1px solid var(--g200);background:var(--g50);color:var(--g900);width:150px;height:36px;outline:none;font-family:inherit;}
+  .subj-input:focus{border-color:var(--p400);background:var(--white);}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;height:36px;border-radius:var(--rsm);font-size:13px;font-family:inherit;cursor:pointer;border:none;font-weight:500;transition:all .15s;white-space:nowrap;}
+  .btn-green{background:var(--t50);color:var(--t800);border:1px solid var(--t400);}
+  .btn-green:hover{background:#b2e8d4;}
+  .btn-purple{background:var(--p600);color:var(--white);font-size:15px;padding:10px 28px;height:44px;}
+  .btn-purple:hover{background:var(--p800);}
+  .btn-ghost{background:transparent;color:var(--g500);border:1px solid var(--g200);}
+  .btn-ghost:hover{background:var(--g100);}
+  .main{max-width:860px;margin:0 auto;padding:1.5rem 1.5rem 3rem;}
+  .tabs{display:flex;gap:3px;margin-bottom:1.25rem;background:var(--g200);border-radius:var(--rmd);padding:4px;}
+  .tab{flex:1;padding:8px 0;font-size:13px;border:none;background:transparent;cursor:pointer;color:var(--g500);border-radius:var(--rsm);transition:all .15s;font-family:inherit;font-weight:500;}
+  .tab.active{background:var(--white);color:var(--p600);font-weight:600;box-shadow:0 1px 4px rgba(83,74,183,.12);}
+  .grid-card{background:var(--white);border:1px solid var(--g200);border-radius:var(--rlg);padding:1.25rem;margin-bottom:1rem;}
+  .grid-label{font-size:11px;font-weight:600;color:var(--g500);letter-spacing:.08em;margin-bottom:10px;}
+  .student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;}
+  .s-btn{padding:10px 4px 8px;border-radius:var(--rsm);border:1px solid var(--g200);background:var(--white);color:var(--g900);font-size:13px;cursor:pointer;text-align:center;transition:all .13s;position:relative;line-height:1.4;font-family:inherit;}
+  .s-btn .num{font-size:10px;color:var(--g500);display:block;margin-bottom:1px;}
+  .s-btn:hover{border-color:var(--p200);background:var(--p50);}
+  .s-btn.has-note{background:var(--p50);border-color:var(--p200);color:var(--p900);}
+  .s-btn.has-note .num{color:var(--p400);}
+  .s-btn.selected{background:var(--p600);border-color:var(--p600);color:var(--white);box-shadow:0 2px 8px rgba(83,74,183,.3);}
+  .s-btn.selected .num{color:rgba(255,255,255,.6);}
+  .ndot{width:5px;height:5px;border-radius:50%;background:var(--p400);position:absolute;top:5px;right:5px;}
+  .panel{background:var(--white);border:1px solid var(--p200);border-radius:var(--rlg);padding:1.5rem;margin-bottom:1rem;animation:fadeUp .18s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+  .panel-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+  .panel-name{font-size:16px;font-weight:600;color:var(--g900);}
+  .panel-name em{color:var(--p600);font-style:normal;}
+  .panel-date{font-size:11.5px;color:var(--g500);background:var(--g100);padding:4px 12px;border-radius:var(--rpill);}
+  .sec-label{font-size:12px;font-weight:600;color:var(--g500);margin-bottom:8px;}
+  .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
+  .tag{padding:7px 15px;border-radius:var(--rpill);font-size:13px;border:1px solid var(--g200);background:var(--g50);color:var(--g700);cursor:pointer;transition:all .12s;user-select:none;font-family:inherit;}
+  .tag:hover{border-color:var(--p200);color:var(--p600);background:var(--p50);}
+  .tag.active{background:var(--p50);border-color:var(--p400);color:var(--p900);font-weight:500;}
+  textarea{width:100%;height:90px;resize:vertical;font-size:14px;padding:12px;border-radius:var(--rsm);border:1px solid var(--g200);background:var(--g50);color:var(--g900);font-family:inherit;line-height:1.6;outline:none;transition:border .15s;}
+  textarea:focus{border-color:var(--p400);background:var(--white);}
+  .btn-row{display:flex;gap:8px;margin-top:1.25rem;align-items:center;}
+  .rec-section{background:var(--white);border:1px solid var(--g200);border-radius:var(--rlg);padding:1.25rem 1.5rem;}
+  .rec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem;}
+  .rec-hd h3{font-size:15px;font-weight:600;color:var(--g900);}
+  .badge{font-size:11px;background:var(--p50);border-radius:var(--rpill);padding:2px 9px;color:var(--p600);margin-left:6px;font-weight:600;}
+  .frow{display:flex;gap:5px;margin-bottom:.875rem;flex-wrap:wrap;}
+  .fbtn{padding:5px 14px;border-radius:var(--rpill);font-size:12.5px;border:1px solid var(--g200);background:transparent;color:var(--g500);cursor:pointer;font-family:inherit;transition:all .12s;font-weight:500;}
+  .fbtn.active{background:var(--p50);border-color:var(--p400);color:var(--p900);}
+  .date-label{font-size:11.5px;font-weight:600;color:var(--g500);margin:14px 0 7px;display:flex;align-items:center;gap:6px;}
+  .date-label::after{content:'';flex:1;height:1px;background:var(--g200);}
+  .rec-item{padding:11px 14px;border-radius:var(--rmd);border:1px solid var(--g100);margin-bottom:6px;background:var(--g50);}
+  .rec-item:hover{border-color:var(--g200);background:var(--white);}
+  .rec-top{display:flex;align-items:flex-start;gap:12px;}
+  .rec-meta{min-width:108px;}
+  .rec-name{font-size:13.5px;font-weight:600;color:var(--g900);}
+  .rec-cls{font-size:11px;color:var(--g500);margin-top:2px;}
+  .rtags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;}
+  .rtag{padding:2px 9px;border-radius:var(--rpill);font-size:11.5px;background:var(--p50);color:var(--p800);font-weight:500;}
+  .rec-text{font-size:13px;color:var(--g700);flex:1;line-height:1.6;}
+  .btn-del{border:none;background:none;color:var(--g500);cursor:pointer;font-size:16px;padding:0 3px;transition:color .12s;flex-shrink:0;}
+  .btn-del:hover{color:var(--red);}
+  .empty{text-align:center;padding:2.5rem;color:var(--g500);font-size:13.5px;line-height:2;}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--g900);color:var(--white);font-size:13px;padding:10px 20px;border-radius:var(--rpill);opacity:0;transition:all .25s;pointer-events:none;z-index:9999;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .save-confirm{display:none;margin-top:1rem;padding:12px 16px;background:#E1F5EE;border:1px solid #1D9E75;border-radius:var(--rmd);font-size:13.5px;color:#085041;font-weight:500;}
+  @media(max-width:600px){.main{padding:1rem;}.student-grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="hicon">📋</div>
+      <div>
+        <div class="htitle">수업 관찰 기록</div>
+        <div class="hdate" id="todayLbl"></div>
+      </div>
+    </div>
+    <div class="hright">
+      <div class="subj-wrap">
+        <span class="subj-icon">📚</span>
+        <input class="subj-input" type="text" id="subj" placeholder="과목명">
+      </div>
+      <button class="btn btn-green" onclick="exportCSV()">⬇ CSV 내보내기</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="tabs" id="tabs"></div>
+  <div class="grid-card">
+    <div class="grid-label" id="gridLabel"></div>
+    <div class="student-grid" id="grid"></div>
+  </div>
+
+  <div class="panel" id="panel" style="display:none;">
+    <div class="panel-hd">
+      <div class="panel-name" id="pname"></div>
+      <div class="panel-date" id="pdate"></div>
+    </div>
+    <div class="sec-label">관찰 태그 선택</div>
+    <div class="tag-row">
+      <span class="tag" data-tag="💬 발표">💬 발표</span>
+      <span class="tag" data-tag="❓ 질문">❓ 질문</span>
+      <span class="tag" data-tag="⭐ 적극참여">⭐ 적극참여</span>
+      <span class="tag" data-tag="🤝 협력우수">🤝 협력우수</span>
+      <span class="tag" data-tag="⚠️ 산만">⚠️ 산만</span>
+      <span class="tag" data-tag="😶 무기력">😶 무기력</span>
+      <span class="tag" data-tag="📖 이해부족">📖 이해부족</span>
+      <span class="tag" data-tag="🔍 특이행동">🔍 특이행동</span>
+    </div>
+    <div class="sec-label">관찰 메모</div>
+    <textarea id="noteText" placeholder="수업 중 관찰한 내용을 자유롭게 입력하세요..."></textarea>
+    <div class="btn-row">
+      <button class="btn btn-purple" onclick="saveNote()">✓ 저장</button>
+      <button class="btn btn-ghost" onclick="closePanel()">취소</button>
+    </div>
+    <div class="save-confirm" id="saveConfirm">✅ 저장되었습니다!</div>
+  </div>
+
+  <div class="rec-section">
+    <div class="rec-hd">
+      <h3>기록 목록 <span class="badge" id="cnt">0건</span></h3>
+      <button class="btn btn-ghost" style="font-size:12px;height:30px;padding:0 10px;" onclick="clearAll()">전체 삭제</button>
+    </div>
+    <div class="frow">
+      <button class="fbtn active" onclick="setFilter('all',this)">전체</button>
+      <button class="fbtn" onclick="setFilter('5',this)">5반</button>
+      <button class="fbtn" onclick="setFilter('6',this)">6반</button>
+      <button class="fbtn" onclick="setFilter('7',this)">7반</button>
+      <button class="fbtn" onclick="setFilter('8',this)">8반</button>
+    </div>
+    <div id="recList"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const CD={
+  5:[{no:1,name:"강민정"},{no:2,name:"김남건"},{no:3,name:"김도연"},{no:4,name:"김동하"},{no:5,name:"김민서"},{no:6,name:"김성윤"},{no:7,name:"김시후"},{no:8,name:"김인영"},{no:9,name:"김지우"},{no:10,name:"김지홍"},{no:11,name:"김채윤"},{no:12,name:"김채하"},{no:13,name:"박성주"},{no:14,name:"박재현"},{no:15,name:"박정수"},{no:16,name:"방소이"},{no:17,name:"서지한"},{no:18,name:"양선경"},{no:19,name:"윤경휘"},{no:20,name:"윤지향"},{no:21,name:"이재윤"},{no:22,name:"이채원"},{no:23,name:"임경섭"},{no:24,name:"장보경"},{no:25,name:"전주연"},{no:26,name:"조인환"},{no:27,name:"최유찬"},{no:28,name:"최준하"}],
+  6:[{no:1,name:"강나연"},{no:2,name:"고배혁"},{no:3,name:"공성원"},{no:4,name:"김가은"},{no:5,name:"김나현"},{no:6,name:"김동하"},{no:7,name:"김민준"},{no:8,name:"김수겸"},{no:9,name:"김시연"},{no:10,name:"김진서"},{no:11,name:"김태린"},{no:12,name:"노연정"},{no:13,name:"박서진"},{no:14,name:"박은서"},{no:15,name:"박지홍"},{no:16,name:"신민서"},{no:17,name:"신승철"},{no:18,name:"이다혜"},{no:19,name:"이민진"},{no:20,name:"이연우"},{no:21,name:"이우진"},{no:22,name:"임미르"},{no:23,name:"임서연"},{no:24,name:"장민정"},{no:25,name:"조안"},{no:26,name:"채다은"},{no:27,name:"최주아"},{no:28,name:"최지범"},{no:29,name:"홍은성"}],
+  7:[{no:1,name:"강나윤"},{no:2,name:"곽지원"},{no:3,name:"김다연"},{no:4,name:"김지율"},{no:5,name:"박서윤"},{no:6,name:"박찬욱"},{no:7,name:"박찬웅"},{no:8,name:"박해찬"},{no:9,name:"신민결"},{no:10,name:"신중우"},{no:11,name:"심유빈"},{no:12,name:"안하빈"},{no:13,name:"우송희"},{no:14,name:"원재윤"},{no:15,name:"유준우"},{no:16,name:"이예주"},{no:17,name:"이정민"},{no:18,name:"장세은"},{no:19,name:"전은율"},{no:20,name:"조수빈"},{no:21,name:"조윤호"},{no:22,name:"주승호"},{no:23,name:"지현빈"},{no:24,name:"최유림"},{no:25,name:"최준민"},{no:26,name:"한수빈"},{no:27,name:"허정진"},{no:28,name:"홍음빈"}],
+  8:[{no:1,name:"감준수"},{no:2,name:"강수지"},{no:3,name:"고건우"},{no:4,name:"김나형"},{no:5,name:"김류정"},{no:6,name:"김리호"},{no:7,name:"김송민"},{no:8,name:"노의찬"},{no:9,name:"박대범"},{no:10,name:"박서진"},{no:11,name:"박지민"},{no:12,name:"배서영"},{no:13,name:"서지혜"},{no:14,name:"신윤상"},{no:15,name:"유민하"},{no:16,name:"윤진서"},{no:17,name:"윤희영"},{no:18,name:"이은진"},{no:19,name:"이의서"},{no:20,name:"이재현"},{no:21,name:"이정안"},{no:22,name:"이정연"},{no:23,name:"이주아"},{no:24,name:"이준하"},{no:25,name:"이준혁"},{no:26,name:"임리오"},{no:27,name:"임지우"},{no:28,name:"홍지아"}]
+};
+let recs=[];try{recs=JSON.parse(localStorage.getItem('obs_tp4')||'[]');}catch(e){}
+let cur=5,sel=null,tags=[],filt='all';
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function todayLabel(){const d=new Date();const dy=['일','월','화','수','목','금','토'];return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+dy[d.getDay()]+')';}
+function persist(){try{localStorage.setItem('obs_tp4',JSON.stringify(recs));}catch(e){}}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+document.getElementById('todayLbl').textContent=todayLabel();
+document.getElementById('subj').value='통합과학';
+function buildTabs(){const el=document.getElementById('tabs');el.innerHTML='';[5,6,7,8].forEach(c=>{const b=document.createElement('button');b.className='tab'+(c===cur?' active':'');b.textContent='1학년 '+c+'반';b.onclick=()=>{cur=c;closePanel();buildTabs();buildGrid();};el.appendChild(b);});}
+function buildGrid(){const el=document.getElementById('grid');el.innerHTML='';document.getElementById('gridLabel').textContent='1학년 '+cur+'반 · '+CD[cur].length+'명';CD[cur].forEach(s=>{const has=recs.some(r=>r.cls===cur&&r.no===s.no);const isSel=sel&&sel.no===s.no&&sel.cls===cur;const b=document.createElement('button');b.className='s-btn'+(has?' has-note':'')+(isSel?' selected':'');b.innerHTML=`<span class="num">${s.no}번</span>${s.name}${has&&!isSel?'<span class="ndot"></span>':''}`;b.onclick=()=>pick(s);el.appendChild(b);});}
+function pick(s){if(sel&&sel.no===s.no&&sel.cls===cur){closePanel();return;}sel={...s,cls:cur};tags=[];document.querySelectorAll('.tag').forEach(t=>t.classList.remove('active'));document.getElementById('noteText').value='';document.getElementById('saveConfirm').style.display='none';document.getElementById('pname').innerHTML=`<em>1학년 ${cur}반 ${s.no}번</em> ${s.name}`;document.getElementById('pdate').textContent=todayLabel();document.getElementById('panel').style.display='block';buildGrid();setTimeout(()=>document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'}),50);}
+document.querySelectorAll('.tag').forEach(t=>{t.onclick=()=>{t.classList.toggle('active');const v=t.dataset.tag;tags=tags.includes(v)?tags.filter(x=>x!==v):[...tags,v];};});
+function saveNote(){if(!sel)return;const txt=document.getElementById('noteText').value.trim();if(!txt&&tags.length===0){alert('태그나 관찰 내용을 입력해주세요.');return;}const subject=document.getElementById('subj').value||'통합과학';const tc=[...tags];const rec={id:Date.now(),date:today(),subject,grade:1,cls:sel.cls,no:sel.no,name:sel.name,tags:tc,text:txt};recs.unshift(rec);persist();render();buildGrid();const sc=document.getElementById('saveConfirm');sc.style.display='block';setTimeout(()=>{sc.style.display='none';closePanel();},1500);}
+function closePanel(){sel=null;tags=[];document.querySelectorAll('.tag').forEach(t=>t.classList.remove('active'));document.getElementById('noteText').value='';document.getElementById('panel').style.display='none';document.getElementById('saveConfirm').style.display='none';buildGrid();}
+function delRec(id){if(!confirm('삭제할까요?'))return;recs=recs.filter(r=>r.id!==id);persist();render();buildGrid();}
+function copyRec(id){const r=recs.find(x=>x.id===id);if(!r)return;const txt=r.text||'';navigator.clipboard.writeText(txt).then(()=>toast('✓ 복사되었습니다'));}
+function clearAll(){if(!confirm('모든 기록을 삭제할까요?'))return;recs=[];persist();render();buildGrid();}
+function setFilter(v,el){filt=v;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));el.classList.add('active');render();}
+function render(){const list=document.getElementById('recList');const fr=filt==='all'?recs:recs.filter(r=>String(r.cls)===filt);document.getElementById('cnt').textContent=fr.length+'건';if(!fr.length){list.innerHTML='<div class="empty">📭<br>아직 기록이 없습니다.<br>학생을 클릭해서 시작하세요.</div>';return;}let html='',lastDate='';fr.forEach(r=>{if(r.date!==lastDate){const d=new Date(r.date);const dy=['일','월','화','수','목','금','토'];html+=`<div class="date-label">${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${dy[d.getDay()]})</div>`;lastDate=r.date;}html+=`<div class="rec-item"><div class="rec-top"><div class="rec-meta"><div class="rec-name">${r.name}</div><div class="rec-cls">${r.cls}반 ${r.no}번 · ${r.subject}</div></div><div style="flex:1;">${r.tags.length?`<div class="rtags">${r.tags.map(t=>`<span class="rtag">${t}</span>`).join('')}</div>`:''}<div class="rec-text">${r.text}</div></div><button class="btn-del" onclick="delRec(${r.id})" title="삭제">✕</button></div></div>`;});list.innerHTML=html;}
+function exportCSV(){if(!recs.length){alert('내보낼 기록이 없습니다.');return;}const BOM='\uFEFF';const hdr='날짜,과목,학년,반,번호,이름,태그,관찰내용\n';const rows=recs.map(r=>`${r.date},${r.subject},${r.grade},${r.cls},${r.no},${r.name},"${r.tags.join(' / ')}","${(r.text||'').replace(/"/g,'""')}"`).join('\n');const blob=new Blob([BOM+hdr+rows],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`수업관찰기록_${today()}.csv`;a.click();toast('✓ CSV 다운로드 완료');}
+buildTabs();buildGrid();render();
+</script>
+</body>
+</html>
